@@ -1,18 +1,14 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { useMe } from "@/hooks/auth/use-me";
+import { Message } from "@/types/message";
 
-export function MessageItem({
-  message,
-}: {
-  message: any;
-}) {
-  const { data: me } = useMe();
+type Props = {
+  message: Message;
+  isMine: boolean;
+};
 
-  const isMine =
-    message.senderId === me?.id;
-
+export function MessageItem({ message, isMine }: Props) {
   return (
     <div
       className={cn(
@@ -22,13 +18,19 @@ export function MessageItem({
     >
       <div
         className={cn(
-          "max-w-[70%] rounded-lg px-3 py-2 text-sm",
+          "max-w-[75%] lg:max-w-[65%] rounded-3xl px-4 py-2.5 text-sm leading-relaxed break-words transition-colors duration-200",
           isMine
             ? "bg-primary text-primary-foreground"
             : "bg-muted"
         )}
       >
-        <p>{message.content}</p>
+        {message.deleted ? (
+          <span className="italic text-muted-foreground">
+            This message was deleted
+          </span>
+        ) : (
+          message.content
+        )}
       </div>
     </div>
   );

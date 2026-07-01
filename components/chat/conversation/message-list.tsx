@@ -17,7 +17,7 @@ export function MessageList({
   }, [messages]);
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 space-y-2">
+    <div className="flex-1 overflow-y-auto p-4 space-y-1">
       {messages.map((msg, index) => {
         const prev = messages[index - 1];
 

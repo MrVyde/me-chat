@@ -2,7 +2,8 @@
 
 import { useInitAuth } from "@/hooks/use-init-auth";
 import { useAuthStore } from "@/store/auth-store";
-import { useConversationStore } from "@/store/conversation-store";
+import { Sidebar } from "@/components/chat/sidebar";
+import { ProfilePanel } from "@/components/chat/profile/profile-panel";
 
 export default function ChatLayout({
   children,
@@ -30,8 +31,20 @@ export default function ChatLayout({
   }
 
   return (
-    <div className="h-screen w-full flex bg-zinc-50 dark:bg-zinc-950">
-      {children}
-    </div>
+    <main className="h-screen overflow-hidden bg-background">
+      <div className="grid h-full grid-cols-1 lg:grid-cols-[340px_1fr_320px] md:grid-cols-[320px_1fr]">
+
+        <Sidebar />
+
+        <section className="border-x bg-background">
+          {children}
+        </section>
+
+        <div className="hidden lg:block">
+          <ProfilePanel />
+        </div>
+
+      </div>
+    </main>
   );
 }

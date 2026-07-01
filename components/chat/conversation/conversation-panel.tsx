@@ -7,6 +7,7 @@ import { ConversationHeader } from "./conversation-header";
 import { MessageList } from "./message-list";
 import { MessageSkeleton } from "./message-skeleton";
 import { EmptyConversation } from "./empty-conversation";
+import { MessageInput } from "./message-input";
 
 type Props = {
   conversationId: string;
@@ -33,13 +34,13 @@ export function ConversationPanel({
     return <EmptyConversation />;
   }
 
-  return (
+    return (
     <div className="flex h-full flex-col">
-      <ConversationHeader conversation={conversation} />
+        <ConversationHeader conversation={conversation} />
 
-      <MessageList
-        messages={messages ?? []}
-      />
+        <MessageList messages={messages ?? []} />
+
+        <MessageInput conversationId={conversationId} />
     </div>
-  );
+    );
 }

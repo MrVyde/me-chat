@@ -1,6 +1,6 @@
 "use client";
 
-import { useConversations } from "@/hooks/conversations/use-conversations";
+import { useConversations } from "@/hooks/conversations/use-conversation";
 import { ConversationItem } from "./conversation-item";
 import { ConversationSkeleton } from "./conversation-skeleton";
 

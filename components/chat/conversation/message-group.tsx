@@ -3,7 +3,7 @@
 import { Message } from "@/types/message";
 import { UserAvatar } from "@/components/shared/user-avatar";
 import { MessageItem } from "./message-item";
-import { useMe } from "@/hooks/auth/use-me";
+import { useCurrentUser } from "@/hooks/auth/use-current-user";
 
 type Props = {
   messages: Message[];
@@ -12,22 +12,21 @@ type Props = {
 export function MessageGroup({
   messages,
 }: Props) {
-  const { data: me } = useMe();
+  const { user: me } = useCurrentUser();
 
   const first = messages[0];
+  const last = messages[messages.length - 1];
 
-  const isMine =
-    first.senderId === me?.id;
+  const isMine = first.senderId === me?.id;
 
-  const senderName = isMine
-    ? "You"
-    : first.sender.profile.displayName ||
-      first.sender.username;
+  const senderName =
+    first.sender.profile.displayName ||
+    first.sender.username;
 
-    const time = new Intl.DateTimeFormat(undefined, {
+  const time = new Intl.DateTimeFormat(undefined, {
     hour: "numeric",
     minute: "2-digit",
-    }).format(new Date(first.createdAt));
+  }).format(new Date(last.createdAt));
 
   return (
     <div className="space-y-2">
@@ -46,21 +45,25 @@ export function MessageGroup({
           />
         )}
 
-        <span className="text-xs font-medium">
-          {senderName}
-        </span>
+        {!isMine && (
+          <span className="text-xs font-medium">
+            {senderName}
+          </span>
+        )}
 
         <span className="text-xs text-muted-foreground">
           {time}
         </span>
       </div>
 
-      <div className="space-y-1">
-        {messages.map((message) => (
+      <div className="space-y-0.5">
+        {messages.map((message, index) => (
           <MessageItem
             key={message.id}
             message={message}
             isMine={isMine}
+            isFirst={index === 0}
+            isLast={index === messages.length - 1}
           />
         ))}
       </div>

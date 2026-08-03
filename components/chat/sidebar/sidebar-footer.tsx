@@ -6,7 +6,10 @@ import { toast } from "sonner";
 import { useCurrentUser } from "@/hooks/auth/use-current-user";
 import { useLogout } from "@/hooks/auth/use-logout";
 
-import { Avatar } from "@/components/ui/avatar";
+import {
+  Avatar,
+  AvatarFallback,
+} from "@/components/ui/avatar";
 
 export function SidebarFooter() {
   const router = useRouter();
@@ -32,11 +35,11 @@ export function SidebarFooter() {
   return (
     <footer className="border-t p-4">
       <div className="flex items-center gap-3">
-        <Avatar
-          fallback={
-            me.profile?.displayName?.charAt(0).toUpperCase() ?? "U"
-          }
-        />
+        <Avatar>
+          <AvatarFallback>
+            {me.profile?.displayName?.charAt(0).toUpperCase() ?? "U"}
+          </AvatarFallback>
+        </Avatar>
 
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">

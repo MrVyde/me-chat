@@ -1,11 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import {
+  Avatar,
+  AvatarFallback,
+} from "@/components/ui/avatar";
 
 type Props = {
   name?: string;
-  avatarUrl?: string | null;
+  avatarUrl?: string |null;
   size?: number;
 };
 
@@ -14,7 +17,8 @@ export function UserAvatar({
   avatarUrl,
   size = 36,
 }: Props) {
-  const fallback = name?.charAt(0).toUpperCase() ?? "U";
+  const fallback =
+    name?.charAt(0).toUpperCase() ?? "U";
 
   return (
     <Avatar
@@ -23,17 +27,18 @@ export function UserAvatar({
         height: size,
       }}
     >
-      {avatarUrl ? (
+      {avatarUrl && (
         <Image
           src={avatarUrl}
           alt={name ?? "User"}
-          width={size}
-          height={size}
-          className="rounded-full object-cover"
+          fill
+          className="object-cover"
         />
-      ) : (
-        <AvatarFallback>{fallback}</AvatarFallback>
       )}
+
+      <AvatarFallback>
+        {fallback}
+      </AvatarFallback>
     </Avatar>
   );
 }

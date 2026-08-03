@@ -1,32 +1,47 @@
 "use client";
 
-import { useConversations } from "@/hooks/conversations/use-conversations";
+import type { Conversation } from "@/types/conversation";
+
+import { EmptyState } from "@/components/ui/empty-state";
+
 import { ConversationItem } from "./conversation-item";
-import { ConversationSkeleton } from "./conversation-skeleton";
 
-export function ConversationList() {
-  const { data, isLoading } = useConversations();
+type Props = {
+  conversations: Conversation[];
+  isSearching: boolean;
+};
 
-  if (isLoading) {
-    return <ConversationSkeleton />;
-  }
-
-  if (!data || data.length === 0) {
+export function ConversationList({
+  conversations,
+  isSearching,
+}: Props) {
+  if (conversations.length === 0) {
     return (
-      <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
-        No conversations yet
-      </div>
+      <EmptyState
+        title={
+          isSearching
+            ? "No conversations found"
+            : "No conversations yet"
+        }
+        description={
+          isSearching
+            ? "Try searching for something else."
+            : "Start a new conversation to begin chatting."
+        }
+      />
     );
   }
 
   return (
     <div className="flex-1 space-y-1 overflow-y-auto p-2">
-      {data.map((conversation) => (
-        <ConversationItem
-          key={conversation.id}
-          conversation={conversation}
-        />
-      ))}
+      {conversations.map(
+        (conversation) => (
+          <ConversationItem
+            key={conversation.id}
+            conversation={conversation}
+          />
+        )
+      )}
     </div>
   );
 }

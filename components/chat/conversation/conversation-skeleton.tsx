@@ -1,7 +1,11 @@
+const CONVERSATION_SKELETON_COUNT = 8;
+
 export function ConversationSkeleton() {
   return (
     <div className="space-y-3 p-3">
-      {Array.from({ length: 8 }).map((_, index) => (
+      {Array.from({
+        length: CONVERSATION_SKELETON_COUNT,
+      }).map((_, index) => (
         <div
           key={index}
           className="flex items-center gap-3"

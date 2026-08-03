@@ -1,5 +1,9 @@
 import { api,} from "@/lib/api";
-import type { Conversation } from "@/types/conversation";
+import type {
+  Conversation,
+  CreateConversationData,
+} from "@/types/conversation";
+
 
 class ConversationService {
   async getConversations(): Promise<Conversation[]> {
@@ -15,6 +19,18 @@ class ConversationService {
     );
 
     return res.data;
+  }
+
+  async createConversation(
+    data: CreateConversationData
+  ): Promise<Conversation> {
+    const { data: conversation } =
+      await api.post<Conversation>(
+        "/conversations",
+        data
+      );
+
+    return conversation;
   }
 }
 

@@ -1,17 +1,28 @@
-export type ConversationType = "DIRECT" | "GROUP";
+import { User } from "@/types/user";
+
+export type ConversationType =
+  | "DIRECT"
+  | "GROUP";
+
+export type CreateConversationData = {
+  type: ConversationType;
+
+  participantIds: string[];
+
+  name?: string;
+
+  description?: string;
+};
+
+export type ConversationRole =
+  | "OWNER"
+  | "ADMIN"
+  | "MEMBER";
 
 export interface ConversationParticipant {
-  role: "OWNER" | "ADMIN" | "MEMBER";
+  role: ConversationRole;
 
-  user: {
-    id: string;
-    username: string;
-
-    profile: {
-      displayName: string;
-      avatarId: string | null;
-    };
-  };
+  user: User;
 }
 
 export interface ConversationMessagePreview {
@@ -23,7 +34,6 @@ export interface ConversationMessagePreview {
 
   sender: {
     id: string;
-
     username: string;
 
     profile: {

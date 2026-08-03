@@ -9,6 +9,7 @@ import type { SearchedUser } from "@/types/searched-user";
 
 import { SearchInput } from "../search";
 import { SearchResults } from "../search";
+import { toast } from "sonner";
 
 type Props = {
   onConversationCreated: () => void;
@@ -19,30 +20,35 @@ export function DirectConversation({
 }: Props) {
   const [query, setQuery] = useState("");
 
-  const {
-    mutateAsync: createConversation,
+    const {
+    mutate: createConversation,
     isPending,
-  } = useCreateConversation();
+    } = useCreateConversation();
 
   const {
     data: users = [],
     isLoading,
   } = useUserSearch(query);
 
-  const handleUserSelect = async (
+    const handleUserSelect = (
     user: SearchedUser
-  ) => {
-    try {
-      await createConversation({
+    ) => {
+    createConversation(
+        {
         type: "DIRECT",
         participantIds: [user.id],
-      });
+        },
+        {
+        onSuccess: () => {
+            onConversationCreated();
+        },
 
-      onConversationCreated();
-    } catch {
-      // handled in hook
-    }
-  };
+        onError: (error) => {
+            toast.error(error.message);
+        },
+        }
+    );
+    };
 
   return (
     <>

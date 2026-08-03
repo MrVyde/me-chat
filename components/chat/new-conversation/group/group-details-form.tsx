@@ -14,7 +14,7 @@ type Props = {
   groupName: string;
   groupDescription: string;
 
-  isPending?: boolean;
+  isPending: boolean;
 
   onGroupNameChange: (
     value: string
@@ -51,6 +51,7 @@ export function GroupDetailsForm({
         </label>
 
         <Input
+          disabled={isPending}
           placeholder="Study Group"
           value={groupName}
           onChange={(event) =>
@@ -58,6 +59,17 @@ export function GroupDetailsForm({
               event.target.value
             )
           }
+          onKeyDown={(event) => {
+            if (
+              event.key ===
+                "Enter" &&
+              canCreate &&
+              !isPending
+            ) {
+              event.preventDefault();
+              onCreate();
+            }
+          }}
         />
       </div>
 
@@ -67,6 +79,7 @@ export function GroupDetailsForm({
         </label>
 
         <Textarea
+          disabled={isPending}
           rows={3}
           placeholder="What's this group about?"
           value={groupDescription}
@@ -86,7 +99,9 @@ export function GroupDetailsForm({
         }
         onClick={onCreate}
       >
-        Create Group
+        {isPending
+          ? "Creating..."
+          : "Create Group"}
       </Button>
     </div>
   );

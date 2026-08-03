@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { Message } from "@/types/message";
 import { groupMessages } from "@/lib/chat/group-messages";
 
-import { MessageGroup } from "../conversation/message-group";
+import { MessageGroup } from "./message-group";
 
 export function MessageList({
   messages,

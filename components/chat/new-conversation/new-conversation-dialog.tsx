@@ -20,15 +20,23 @@ import {
   type GroupCreationStep,
 } from "@/lib/constants/conversation";
 
+import { useCreateConversation } from "@/hooks/conversations/use-create-conversation";
+
 import { ConversationTypeSelector } from "./conversation-type-selector";
 import { DirectConversation } from "./direct/direct-conversation";
 import { GroupMemberSelection } from "./group/group-member-selection";
 import { GroupDetailsForm } from "./group/group-details-form";
-import { useCreateConversation } from "@/hooks/conversations/use-create-conversation";
+import { toast } from "sonner";
 
 type Props = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+};
+
+type GroupCreationData = {
+  members: SearchedUser[];
+  name: string;
+  description: string;
 };
 
 export function NewConversationDialog({
@@ -42,41 +50,63 @@ export function NewConversationDialog({
     null
   );
 
-  const [groupCreationStep, setGroupCreationStep] =
-    useState<GroupCreationStep>(
-      GROUP_CREATION_STEPS.MEMBERS
-    );
-
   const [
-    groupMembers,
-    setGroupMembers,
-  ] = useState<SearchedUser[]>([]);
+    groupCreationStep,
+    setGroupCreationStep,
+  ] = useState<GroupCreationStep>(
+    GROUP_CREATION_STEPS.MEMBERS
+  );
 
-  const [groupName, setGroupName] =
-    useState("");
-
-  const [
-    groupDescription,
-    setGroupDescription,
-  ] = useState("");
+  const [groupData, setGroupData] =
+    useState<GroupCreationData>({
+      members: [],
+      name: "",
+      description: "",
+    });
 
   const {
-  mutateAsync: createConversation,
-  isPending,
+    mutate: createConversation,
+    isPending,
   } = useCreateConversation();
 
   const resetState = () => {
-    setConversationType(null);
+      setConversationType(null);
 
-    setGroupCreationStep(
-      GROUP_CREATION_STEPS.MEMBERS
-    );
+      setGroupCreationStep(GROUP_CREATION_STEPS.MEMBERS);
 
-    setGroupMembers([]);
+      setGroupData({
+        members: [],
+        name: "",
+        description: "",
+      });
+    };
 
-    setGroupName("");
-    setGroupDescription("");
-  };
+      const handleMembersChange = (
+      members: SearchedUser[]
+    ) => {
+      setGroupData((previous) => ({
+        ...previous,
+        members,
+      }));
+    };
+
+    const handleGroupNameChange = (
+      name: string
+    ) => {
+      setGroupData((previous) => ({
+        ...previous,
+        name,
+      }));
+    };
+
+    const handleGroupDescriptionChange = (
+      description: string
+    ) => {
+      setGroupData((previous) => ({
+        ...previous,
+        description,
+      }));
+    };
 
   const closeDialog = () => {
     resetState();
@@ -102,12 +132,40 @@ export function NewConversationDialog({
   const handleOpenChange = (
     open: boolean
   ) => {
+    if (isPending) {
+      return;
+    }
+
     if (!open) {
       closeDialog();
       return;
     }
 
     onOpenChange(true);
+  };
+
+  const handleCreateGroup = () => {
+    createConversation(
+      {
+        type: "GROUP",
+        participantIds: groupData.members.map(
+          ({ id }) => id
+        ),
+        name: groupData.name,
+        description: groupData.description,
+      },
+      {
+        onSuccess: () => {
+          closeDialog();
+
+          toast.success("Group created successfully.");
+        },
+
+        onError: (error) => {
+          toast.error(error.message);
+        },
+      }
+    );
   };
 
   const title =
@@ -144,6 +202,7 @@ export function NewConversationDialog({
               type="button"
               variant="ghost"
               size="sm"
+              disabled={isPending}
               onClick={handleBack}
               className="mb-2 w-fit px-0"
             >
@@ -183,10 +242,8 @@ export function NewConversationDialog({
             groupCreationStep ===
               GROUP_CREATION_STEPS.MEMBERS && (
               <GroupMemberSelection
-                groupMembers={groupMembers}
-                onGroupMembersChange={
-                  setGroupMembers
-                }
+                groupMembers={groupData.members}
+                onGroupMembersChange={handleMembersChange}
                 onNext={() =>
                   setGroupCreationStep(
                     GROUP_CREATION_STEPS.DETAILS
@@ -199,22 +256,15 @@ export function NewConversationDialog({
             groupCreationStep ===
               GROUP_CREATION_STEPS.DETAILS && (
               <GroupDetailsForm
-                groupMembers={
-                  groupMembers
-                }
-                groupName={groupName}
-                groupDescription={
-                  groupDescription
-                }
-                onGroupNameChange={
-                  setGroupName
-                }
+                groupMembers={groupData.members}
+                groupName={groupData.name}
+                groupDescription={groupData.description}
+                onGroupNameChange={handleGroupNameChange}
                 onGroupDescriptionChange={
-                  setGroupDescription
+                    handleGroupDescriptionChange
                 }
-                onCreate={() => {
-                  // Next step
-                }}
+                isPending={isPending}
+                onCreate={handleCreateGroup}
               />
           )}
         </div>

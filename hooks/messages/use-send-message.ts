@@ -1,6 +1,10 @@
 "use client";
 
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQueryClient,
+} from "@tanstack/react-query";
+
 import { useMe } from "@/hooks/auth/use-me";
 import { queryKeys } from "@/lib/query";
 import { messageService } from "@/services/message.service";
@@ -10,12 +14,16 @@ import {
   replaceMessage,
   restoreMessages,
 } from "@/lib/cache/messages";
+
 import {
   getConversations,
+  hasConversation,
   restoreConversations,
   updateConversationAfterMessage,
 } from "@/lib/cache/conversations";
-import type { Message, SendMessageDto } from "@/types/message";
+
+import type { SendMessageDto } from "@/types/message";
+
 import { createOptimisticMessage } from "@/lib/messages/create-optimistic-message";
 
 export function useSendMessage() {
@@ -40,15 +48,15 @@ export function useSendMessage() {
         data.conversationId
       );
 
-      
       const previousConversations =
         getConversations(queryClient);
 
-      const optimisticMessage = createOptimisticMessage({
-        conversationId: data.conversationId,
-        content: data.content,
-        user: me,
-      });
+      const optimisticMessage =
+        createOptimisticMessage({
+          conversationId: data.conversationId,
+          content: data.content,
+          user: me,
+        });
 
       appendMessage(
         queryClient,
@@ -56,11 +64,19 @@ export function useSendMessage() {
         optimisticMessage
       );
 
-      updateConversationAfterMessage(
-        queryClient,
-        data.conversationId,
-        optimisticMessage
-      );
+      const conversationExists =
+        hasConversation(
+          queryClient,
+          data.conversationId
+        );
+
+      if (conversationExists) {
+        updateConversationAfterMessage(
+          queryClient,
+          data.conversationId,
+          optimisticMessage
+        );
+      }
 
       return {
         previousMessages,
@@ -82,6 +98,20 @@ export function useSendMessage() {
         context.optimisticId,
         message
       );
+
+      const conversationExists =
+        hasConversation(
+          queryClient,
+          variables.conversationId
+        );
+
+      if (!conversationExists) {
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.conversations,
+        });
+
+        return;
+      }
 
       updateConversationAfterMessage(
         queryClient,

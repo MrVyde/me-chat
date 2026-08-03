@@ -1,13 +1,14 @@
 "use client";
 
-import { useMessages } from "@/hooks/messages/use-messages";
 import { useConversation } from "@/hooks/conversations/use-conversation";
+import { useMe } from "@/hooks/auth/use-me";
+import { useMessages } from "@/hooks/messages/use-messages";
 
 import { ConversationHeader } from "./conversation-header";
-import { MessageList } from "./message-list";
-import { MessageSkeleton } from "./message-skeleton";
 import { EmptyConversation } from "./empty-conversation";
-import { MessageInput } from "./message-input";
+import { MessageInput } from "../message/message-input";
+import { MessageList } from "../message/message-list";
+import { MessageSkeleton } from "../message/message-skeleton";
 
 type Props = {
   conversationId: string;
@@ -26,7 +27,16 @@ export function ConversationPanel({
     isLoading: loadingMessages,
   } = useMessages(conversationId);
 
-  if (loadingConversation || loadingMessages) {
+  const {
+    data: me,
+    isLoading: loadingMe,
+  } = useMe();
+
+  if (
+    loadingConversation ||
+    loadingMessages ||
+    loadingMe
+  ) {
     return <MessageSkeleton />;
   }
 
@@ -34,13 +44,18 @@ export function ConversationPanel({
     return <EmptyConversation />;
   }
 
-    return (
+  return (
     <div className="flex h-full flex-col">
-        <ConversationHeader conversation={conversation} />
+      {me && (
+        <ConversationHeader
+          conversation={conversation}
+          me={me}
+        />
+      )}
 
-        <MessageList messages={messages ?? []} />
+      <MessageList messages={messages ?? []} />
 
-        <MessageInput conversationId={conversationId} />
+      <MessageInput conversationId={conversationId} />
     </div>
-    );
+  );
 }

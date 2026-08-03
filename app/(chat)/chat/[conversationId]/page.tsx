@@ -1,13 +1,19 @@
-import { ConversationPanel } from "@/components/chat/conversation/conversation-panel";
+import { ConversationWorkspace } from "@/components/chat/conversation/conversation-workspace";
 
-export default function Page({
+type Props = {
+  params: Promise<{
+    conversationId: string;
+  }>;
+};
+
+export default async function Page({
   params,
-}: {
-  params: { conversationId: string };
-}) {
+}: Props) {
+  const { conversationId } = await params;
+
   return (
-    <ConversationPanel
-      conversationId={params.conversationId}
+    <ConversationWorkspace
+      conversationId={conversationId}
     />
   );
 }

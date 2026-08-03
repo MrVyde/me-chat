@@ -1,12 +1,12 @@
-"use client";
-
 import { EmptyState } from "@/components/ui/empty-state";
+import { MessageCircleMore } from "lucide-react";
 
 export default function ChatPage() {
   return (
     <EmptyState
-      title="No conversation selected"
-      description="Select a chat to start messaging"
+      icon={MessageCircleMore}
+      title="Start a conversation"
+      description="Select a chat from the sidebar or create a new one."
     />
   );
 }

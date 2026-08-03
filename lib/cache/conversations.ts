@@ -14,6 +14,16 @@ export function getConversations(
   );
 }
 
+export function hasConversation(
+  queryClient: QueryClient,
+  conversationId: string
+) {
+  return getConversations(queryClient).some(
+    (conversation) =>
+      conversation.id === conversationId
+  );
+}
+
 export function setConversations(
   queryClient: QueryClient,
   conversations: Conversation[]

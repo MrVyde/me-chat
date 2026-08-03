@@ -3,7 +3,7 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { ThemeProvider } from "@/components/shared/theme-provider";
-import { queryClient } from "@/lib/query-client";
+import { queryClient, } from "@/lib/query";
 import { Toaster } from "sonner";
 
 type ProvidersProps = {
@@ -15,9 +15,10 @@ export default function Providers({
 }: ProvidersProps) {
   return (
     <ThemeProvider
-      attribute="class"
-      defaultTheme="system"
-      enableSystem
+    attribute="class"
+    defaultTheme="system"
+    enableSystem
+    disableTransitionOnChange
     >
       <QueryClientProvider client={queryClient}>
         {children}

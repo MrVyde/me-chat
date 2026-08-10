@@ -1,5 +1,8 @@
 import { api } from "@/lib/api";
-import { SearchedUser } from "@/types/searched-user";
+
+import type { SearchedUser } from "@/types/searched-user";
+import type { User } from "@/types/user";
+import type { UpdateProfileData } from "@/schemas/user.schema";
 
 class UserService {
   async searchUsers(
@@ -16,6 +19,18 @@ class UserService {
 
     return data;
   }
+
+  async updateProfile(
+    profile: UpdateProfileData
+  ): Promise<User> {
+    const { data } = await api.patch<User>(
+      "/users/profile",
+      profile
+    );
+
+    return data;
+  }
 }
 
-export const userService = new UserService();
+export const userService =
+  new UserService();

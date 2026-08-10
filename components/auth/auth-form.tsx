@@ -1,11 +1,12 @@
 "use client";
 
 import {
-  FieldValues,
-  SubmitHandler,
-  UseFormReturn,
+  type FieldValues,
+  type SubmitHandler,
+  type UseFormReturn,
 } from "react-hook-form";
 
+import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 
 type AuthFormProps<T extends FieldValues> = {
@@ -17,7 +18,7 @@ type AuthFormProps<T extends FieldValues> = {
 
   submitText: string;
 
-  loading?: boolean;
+  isSubmitting?: boolean;
 };
 
 export function AuthForm<T extends FieldValues>({
@@ -25,24 +26,26 @@ export function AuthForm<T extends FieldValues>({
   onSubmit,
   children,
   submitText,
-  loading,
+  isSubmitting,
 }: AuthFormProps<T>) {
   return (
-    <form
-      onSubmit={form.handleSubmit(onSubmit)}
-      className="space-y-5"
-    >
-      {children}
-
-      <Button
-        type="submit"
-        className="w-full"
-        disabled={loading}
+    <Form {...form}>
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="space-y-5"
       >
-        {loading
-          ? "Please wait..."
-          : submitText}
-      </Button>
-    </form>
+        {children}
+
+        <Button
+          type="submit"
+          className="w-full"
+          disabled={isSubmitting}
+        >
+          {isSubmitting
+            ? "Please wait..."
+            : submitText}
+        </Button>
+      </form>
+    </Form>
   );
 }

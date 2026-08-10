@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { AuthForm } from "./auth-form";
-import { FormInput } from "./form-input";
+import { FormInput } from "../forms/form-input";
 import { toast } from "sonner";
 
 import {
@@ -46,7 +46,7 @@ export function LoginForm() {
       form={form}
       onSubmit={onSubmit}
       submitText="Sign In"
-      loading={login.isPending}
+      isSubmitting={login.isPending}
     >
       <FormInput
         control={form.control}

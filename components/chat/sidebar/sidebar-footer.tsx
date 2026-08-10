@@ -41,7 +41,6 @@ export function SidebarFooter() {
     });
   };
 
-  console.log("CURRENT USER OBJECT:", me);
   return (
     <>
       <footer className="border-t p-4">

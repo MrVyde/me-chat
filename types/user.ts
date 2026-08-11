@@ -3,6 +3,9 @@ export interface UserProfile {
   displayName: string;
   bio: string | null;
   avatarId: string | null;
+  avatar: {
+  url: string;
+  } | null;
 }
 
 export interface User {

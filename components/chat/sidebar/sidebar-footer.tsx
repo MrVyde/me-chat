@@ -31,7 +31,6 @@ export function SidebarFooter() {
         toast.success(
           "Logged out successfully."
         );
-
         router.replace("/login");
       },
 
@@ -47,7 +46,9 @@ export function SidebarFooter() {
         <div className="flex items-center gap-3">
           <UserAvatar
             name={me.profile.displayName}
-            avatarUrl={null}
+            avatarUrl={
+              me.profile.avatar?.url ?? null
+            }
             size={40}
           />
 

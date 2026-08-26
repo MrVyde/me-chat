@@ -1,5 +1,12 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
+
+import { queryKeys } from "@/lib/query";
+
+import type {
+  PresenceState,
+} from "@/types/presence";
 import type { Conversation } from "@/types/conversation";
 
 import { InfoHeader } from "./components/info-header";
@@ -13,6 +20,20 @@ export function DirectInfo({
   conversation,
   currentUserId,
 }: Props) {
+    const {
+    data: presence = {
+      hydrated: false,
+      users: {},
+    },
+  } = useQuery<PresenceState>({
+    queryKey: queryKeys.presence,
+    queryFn: async () => ({
+      hydrated: false,
+      users: {},
+    }),
+    staleTime: Infinity,
+  });
+
   const otherParticipant =
     conversation.participants.find(
       (participant) =>
@@ -24,6 +45,13 @@ export function DirectInfo({
   }
 
   const { user } = otherParticipant;
+
+  const livePresence =
+    presence.users[user.id];
+
+  const isOnline = presence.hydrated
+    ? livePresence?.isOnline ?? false
+    : user.isOnline;
 
   return (
     <div className="space-y-8 p-6">
@@ -51,7 +79,7 @@ export function DirectInfo({
           </h3>
 
           <p className="mt-1 text-sm text-muted-foreground">
-            Offline
+            {isOnline ? "Online" : "Offline"}
           </p>
         </div>
       </div>

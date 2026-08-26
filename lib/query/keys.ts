@@ -11,4 +11,6 @@ export const queryKeys = {
 
   users: (query: string) =>
     ["users", "search", query] as const,
+
+  presence: ["presence"] as const,
 };

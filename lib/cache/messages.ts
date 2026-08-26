@@ -35,6 +35,14 @@ export function appendMessage(
     conversationId
   );
 
+  const alreadyExists = messages.some(
+    (item) => item.id === message.id
+  );
+
+  if (alreadyExists) {
+    return;
+  }
+
   setMessages(
     queryClient,
     conversationId,
@@ -53,11 +61,29 @@ export function replaceMessage(
     conversationId
   );
 
+  const hasServerMessage = messages.some(
+    (m) => m.id === message.id
+  );
+
+  if (hasServerMessage) {
+    setMessages(
+      queryClient,
+      conversationId,
+      messages.filter(
+        (m) => m.id !== optimisticId
+      )
+    );
+
+    return;
+  }
+
   setMessages(
     queryClient,
     conversationId,
     messages.map((m) =>
-      m.id === optimisticId ? message : m
+      m.id === optimisticId
+        ? message
+        : m
     )
   );
 }

@@ -9,6 +9,21 @@ import {
   updateUserPresence,
 } from "@/lib/cache/users";
 
+import {
+  hasConversation,
+  updateConversationAfterMessage,
+} from "@/lib/cache/conversations";
+
+import {
+  hasMessages,
+  appendMessage,
+} from "@/lib/cache/messages";
+
+import { queryKeys } from "@/lib/query";
+
+import type { Message } from "@/types/message";
+
+
 export function useSocket() {
   const queryClient = useQueryClient();
 
@@ -61,6 +76,42 @@ export function useSocket() {
       );
     };
 
+    const handleConversationUpdated = (
+        message: Message
+        ) => {
+        const conversationExists =
+            hasConversation(
+            queryClient,
+            message.conversationId
+            );
+
+        if (conversationExists) {
+            updateConversationAfterMessage(
+            queryClient,
+            message.conversationId,
+            message
+            );
+        } else {
+            queryClient.invalidateQueries({
+            queryKey: queryKeys.conversations,
+            });
+        }
+
+        // Keep an already-loaded message cache synchronized.
+        if (
+            hasMessages(
+            queryClient,
+            message.conversationId
+            )
+        ) {
+            appendMessage(
+            queryClient,
+            message.conversationId,
+            message
+            );
+        }
+        };
+
     socket.on(
       "connect_error",
       handleError
@@ -82,6 +133,11 @@ export function useSocket() {
     socket.on(
       "user:offline",
       handleUserOffline
+    );
+
+    socket.on(
+        "conversation:updated",
+        handleConversationUpdated
     );
 
     if (!socket.connected) {

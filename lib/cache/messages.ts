@@ -25,6 +25,17 @@ export function setMessages(
   );
 }
 
+export function hasMessages(
+  queryClient: QueryClient,
+  conversationId: string
+) {
+  return (
+    queryClient.getQueryData<Message[]>(
+      queryKeys.messages(conversationId)
+    ) !== undefined
+  );
+}
+
 export function appendMessage(
   queryClient: QueryClient,
   conversationId: string,

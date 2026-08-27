@@ -1,13 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
-import { useQueryClient } from "@tanstack/react-query";
 
 import { useConversation } from "@/hooks/conversations/use-conversation";
 import { useMe } from "@/hooks/auth/use-me";
 import { useMessages } from "@/hooks/messages/use-messages";
 import { socket } from "@/lib/socket";
-import { queryKeys } from "@/lib/query";
 
 import { ConversationHeader } from "./conversation-header";
 import { EmptyConversation } from "./empty-conversation";
@@ -15,7 +13,6 @@ import { MessageInput } from "../message/message-input";
 import { MessageList } from "../message/message-list";
 import { MessageSkeleton } from "../message/message-skeleton";
 
-import type { Message } from "@/types/message";
 
 type Props = {
   conversationId: string;
@@ -24,7 +21,6 @@ type Props = {
 export function ConversationPanel({
   conversationId,
 }: Props) {
-  const queryClient = useQueryClient();
 
   const {
     data: conversation,
@@ -62,35 +58,6 @@ export function ConversationPanel({
     };
   }, [conversationId]);
 
-  // Listen for new messages
-  useEffect(() => {
-    const handleNewMessage = (message: Message) => {
-      if (message.conversationId !== conversationId) {
-        return;
-      }
-
-      queryClient.setQueryData<Message[]>(
-        queryKeys.messages(conversationId),
-        (currentMessages = []) => {
-          const alreadyExists = currentMessages.some(
-            (item) => item.id === message.id
-          );
-
-          if (alreadyExists) {
-            return currentMessages;
-          }
-
-          return [...currentMessages, message];
-        }
-      );
-    };
-
-    socket.on("message:new", handleNewMessage);
-
-    return () => {
-      socket.off("message:new", handleNewMessage);
-    };
-  }, [conversationId, queryClient]);
 
   if (
     loadingConversation ||

@@ -40,7 +40,7 @@ export function Sidebar() {
   });
 
   return (
-    <aside className="flex h-full w-full flex-col border-r bg-background">
+    <aside className="flex h-full min-h-0 w-full flex-col border-r bg-background">
       <SidebarHeader
         onNewChat={() => setOpen(true)}
       />

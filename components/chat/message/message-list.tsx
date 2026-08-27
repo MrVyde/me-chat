@@ -23,7 +23,7 @@ export function MessageList({
   }, [messages]);
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 space-y-1">
+    <div className="min-h-0 flex-1 overflow-y-auto space-y-1 p-4">
       {groupedMessages.map((group) => (
         <MessageGroup
           key={group[0].id}

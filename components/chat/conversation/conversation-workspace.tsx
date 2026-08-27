@@ -11,12 +11,12 @@ export function ConversationWorkspace({
   conversationId,
 }: Props) {
   return (
-    <div className="grid h-full lg:grid-cols-[1fr_320px]">
+    <div className="grid h-full min-h-0 lg:grid-cols-[1fr_320px]">
       <ConversationPanel
         conversationId={conversationId}
       />
 
-      <aside className="hidden border-l bg-background lg:block">
+      <aside className="hidden min-h-0 overflow-y-auto border-l bg-background lg:block">
         <ConversationInfoPanel
           conversationId={conversationId}
         />

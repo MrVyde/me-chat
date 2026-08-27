@@ -13,10 +13,10 @@ function AuthenticatedChatLayout({
 
   return (
     <main className="h-screen overflow-hidden bg-background">
-      <div className="grid h-full grid-cols-1 md:grid-cols-[320px_1fr]">
+      <div className="grid h-full min-h-0 grid-cols-1 md:grid-cols-[320px_1fr]">
         <Sidebar />
 
-        <section className="border-l bg-background">
+        <section className="min-h-0 overflow-hidden border-l bg-background">
           {children}
         </section>
       </div>

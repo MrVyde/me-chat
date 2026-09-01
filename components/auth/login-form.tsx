@@ -14,6 +14,7 @@ import {
 } from "@/schemas/auth.schema";
 
 import { useLogin } from "@/hooks/auth/use-login";
+import { useDemoLogin } from "@/hooks/auth/use-demo-login";
 
 export function LoginForm() {
   const router = useRouter();
@@ -27,42 +28,66 @@ export function LoginForm() {
   });
 
   const login = useLogin();
+  const demoLogin = useDemoLogin();
 
   const onSubmit = async (values: LoginFormData) => {
     login.mutate(values, {
-    onSuccess: () => {
+      onSuccess: () => {
         toast.success("Welcome back!");
         router.replace("/chat");
-    },
+      },
 
-    onError: (error) => {
+      onError: (error) => {
         toast.error(error.message);
-    },
+      },
     });
   };
 
   return (
-    <AuthForm
-      form={form}
-      onSubmit={onSubmit}
-      submitText="Sign In"
-      isSubmitting={login.isPending}
-    >
-      <FormInput
-        control={form.control}
-        name="emailOrUsername"
-        label="Email or Username"
-        placeholder="Enter your email or username"
-      />
+    <>
+      <button
+        type="button"
+        onClick={() => {
+          demoLogin.mutate(undefined, {
+            onSuccess: () => {
+              toast.success("Welcome to the demo!");
+              router.replace("/chat");
+            },
+            onError: (error) => {
+              toast.error(error.message);
+            },
+          });
+        }}
+        disabled={demoLogin.isPending}
+        className="mb-5 block w-full text-center text-sm font-medium text-blue-600 hover:underline disabled:opacity-50"
+      >
+        {demoLogin.isPending
+          ? "Starting demo..."
+          : "Try the demo →"}
+      </button>
 
-      <FormInput
-        control={form.control}
-        name="password"
-        label="Password"
-        type="password"
-        placeholder="Enter your password"
-      />
-    </AuthForm>
+      <AuthForm
+        form={form}
+        onSubmit={onSubmit}
+        submitText="Sign In"
+        isSubmitting={login.isPending}
+      >
+        <FormInput
+          control={form.control}
+          name="emailOrUsername"
+          label="Email or Username"
+          placeholder="Enter your email or username"
+        />
+
+        <FormInput
+          control={form.control}
+          name="password"
+          label="Password"
+          type="password"
+          placeholder="Enter your password"
+        />
+      </AuthForm>
+    </>
   );
 }
 

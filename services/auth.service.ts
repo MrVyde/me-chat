@@ -30,6 +30,14 @@ class AuthService {
     return response;
   }
 
+  async demoLogin(): Promise<AuthResponse> {
+  const { data } = await api.post<AuthResponse>(
+    "/auth/demo"
+  );
+
+  return data;
+}
+
   async logout() {
     await api.post("/auth/logout");
   }

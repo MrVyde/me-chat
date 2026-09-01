@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { AuthForm } from "./auth-form";
+import { AuthFooter } from "./auth-footer";
 import { FormInput } from "../forms/form-input";
 import { toast } from "sonner";
 
@@ -87,6 +88,12 @@ export function LoginForm() {
           placeholder="Enter your password"
         />
       </AuthForm>
+
+      <AuthFooter
+        text="Don't have an account?"
+        linkText="Create account"
+        href="/register"
+      />
     </>
   );
 }

@@ -14,7 +14,7 @@ export function AuthFooter({
   href,
 }: Props) {
   return (
-    <p className="text-center text-sm text-muted-foreground">
+    <p className="mt-5 text-center text-sm text-muted-foreground">
       {text}{" "}
       <Link
         href={href}

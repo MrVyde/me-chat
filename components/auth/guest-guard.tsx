@@ -15,24 +15,16 @@ export function GuestGuard({
 }: Props) {
   const router = useRouter();
 
-  const {
-    data: user,
-    isLoading,
-    isSuccess,
-  } = useMe();
+  const { data: user, isLoading } = useMe();
 
   useEffect(() => {
-    if (isSuccess && user) {
+    if (user) {
       router.replace("/chat");
     }
-  }, [isSuccess, user, router]);
+  }, [user, router]);
 
-  if (isLoading) {
+  if (isLoading || user) {
     return <PageLoader />;
-  }
-
-  if (user) {
-    return null;
   }
 
   return children;

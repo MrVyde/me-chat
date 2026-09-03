@@ -2,9 +2,16 @@
 
 A real-time messaging application built with Next.js, React, TypeScript, and Socket.IO. MeChat provides a responsive chat experience with authentication, direct and group conversations, real-time messaging, user presence, search, and profile management.
 
+
 ## Live Application
 
-<https://me-chat-eta.vercel.app>
+**[Open MeChat](https://me-chat-eta.vercel.app)**
+
+Want to explore the application without creating an account?
+
+Use the **Demo Login** button on the login page to enter the application instantly with a pre-configured demo account.
+
+> **For recruiters and reviewers:** No registration is required. The demo account is provided so you can quickly explore the application's features without going through the sign-up process.
 
 ## Project Ecosystem
 ```text

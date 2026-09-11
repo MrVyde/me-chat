@@ -1,4 +1,5 @@
 import { ConversationWorkspace } from "@/components/chat/conversation/conversation-workspace";
+import { MobileConversation } from "@/components/chat/conversation/mobile-conversation";
 
 type Props = {
   params: Promise<{
@@ -12,8 +13,18 @@ export default async function Page({
   const { conversationId } = await params;
 
   return (
-    <ConversationWorkspace
-      conversationId={conversationId}
-    />
+    <>
+      <div className="hidden md:block h-full">
+        <ConversationWorkspace
+          conversationId={conversationId}
+        />
+      </div>
+
+      <div className="block md:hidden h-full">
+        <MobileConversation
+          conversationId={conversationId}
+        />
+      </div>
+    </>
   );
 }

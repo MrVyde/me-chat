@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { cn } from "@/lib/utils";
+
 import { useMe } from "@/hooks/auth/use-me";
 import { useConversations } from "@/hooks/conversations/use-conversations";
 import { useConversationSearch } from "@/hooks/conversations/use-conversation-search";
@@ -20,7 +22,11 @@ import {
   SidebarTabs,
 } from ".";
 
-export function Sidebar() {
+type Props = {
+  className?: string;
+};
+
+export function Sidebar({ className }: Props) {
   const [open, setOpen] = useState(false);
 
   const {
@@ -40,7 +46,12 @@ export function Sidebar() {
   });
 
   return (
-    <aside className="flex h-full min-h-0 w-full flex-col border-r bg-background">
+    <aside
+      className={cn(
+        "flex h-full min-h-0 w-full flex-col border-r bg-background",
+        className
+      )}
+    >
       <SidebarHeader
         onNewChat={() => setOpen(true)}
       />

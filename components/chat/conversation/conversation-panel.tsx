@@ -5,23 +5,26 @@ import { useEffect } from "react";
 import { useConversation } from "@/hooks/conversations/use-conversation";
 import { useMe } from "@/hooks/auth/use-me";
 import { useMessages } from "@/hooks/messages/use-messages";
+
 import { socket } from "@/lib/socket";
 
 import { ConversationHeader } from "./conversation-header";
+import { MobileConversationHeader } from "./mobile-conversation-header";
 import { EmptyConversation } from "./empty-conversation";
+
 import { MessageInput } from "../message/message-input";
 import { MessageList } from "../message/message-list";
 import { MessageSkeleton } from "../message/message-skeleton";
 
-
 type Props = {
   conversationId: string;
+  onOpenInfo?: () => void;
 };
 
 export function ConversationPanel({
   conversationId,
+  onOpenInfo,
 }: Props) {
-
   const {
     data: conversation,
     isLoading: loadingConversation,
@@ -58,7 +61,6 @@ export function ConversationPanel({
     };
   }, [conversationId]);
 
-
   if (
     loadingConversation ||
     loadingMessages ||
@@ -67,22 +69,28 @@ export function ConversationPanel({
     return <MessageSkeleton />;
   }
 
-  if (!conversation) {
+  if (!conversation || !me) {
     return <EmptyConversation />;
   }
 
-  return (
-    <div className="flex h-full min-h-0 flex-col">
-      {me && (
-        <ConversationHeader
-          conversation={conversation}
-          me={me}
-        />
-      )}
+return ( <div className="flex h-full min-h-0 flex-col"> 
+      <MobileConversationHeader
+        conversation={conversation}
+        me={me}
+        onOpenInfo={onOpenInfo}
+      />
+      <ConversationHeader
+        conversation={conversation}
+        me={me}
+      />
 
-      <MessageList messages={messages ?? []} />
+      <MessageList
+        messages={messages ?? []}
+      />
 
-      <MessageInput conversationId={conversationId} />
+      <MessageInput
+        conversationId={conversationId}
+      />
     </div>
   );
 }

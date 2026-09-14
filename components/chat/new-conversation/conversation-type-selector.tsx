@@ -29,12 +29,12 @@ export function ConversationTypeSelector({
           <MessageCircle className="h-5 w-5" />
         </div>
 
-        <div className="text-left">
+        <div className="min-w-0 flex-1 text-left">
           <p className="font-medium">
             Direct Message
           </p>
 
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm whitespace-normal break-words text-muted-foreground">
             Start a private conversation.
           </p>
         </div>
@@ -52,12 +52,12 @@ export function ConversationTypeSelector({
           <Users className="h-5 w-5" />
         </div>
 
-        <div className="text-left">
+        <div className="min-w-0 flex-1 text-left">
           <p className="font-medium">
             New Group
           </p>
 
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm whitespace-normal break-words text-muted-foreground">
             Create a conversation with multiple members.
           </p>
         </div>

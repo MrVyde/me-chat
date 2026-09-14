@@ -5,7 +5,9 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 import { useMe } from "@/hooks/auth/use-me";
+
 import { useConversations } from "@/hooks/conversations/use-conversations";
+
 import { useConversationSearch } from "@/hooks/conversations/use-conversation-search";
 
 import { NewConversationDialog } from "@/components/chat/new-conversation/new-conversation-dialog";
@@ -22,12 +24,16 @@ import {
   SidebarTabs,
 } from ".";
 
+type SidebarTab = "chats" | "friends" | "groups";
+
 type Props = {
   className?: string;
 };
 
 export function Sidebar({ className }: Props) {
   const [open, setOpen] = useState(false);
+  const [activeTab, setActiveTab] =
+    useState<SidebarTab>("chats");
 
   const {
     data: conversations = [],
@@ -45,6 +51,17 @@ export function Sidebar({ className }: Props) {
     currentUserId: me?.id ?? "",
   });
 
+  const displayedConversations =
+    activeTab === "friends"
+      ? filteredConversations.filter(
+          (conversation) => conversation.type === "DIRECT"
+        )
+      : activeTab === "groups"
+        ? filteredConversations.filter(
+            (conversation) => conversation.type === "GROUP"
+          )
+        : filteredConversations;
+
   return (
     <aside
       className={cn(
@@ -56,7 +73,10 @@ export function Sidebar({ className }: Props) {
         onNewChat={() => setOpen(true)}
       />
 
-      <SidebarTabs />
+      <SidebarTabs
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+      />
 
       <div className="p-2">
         <ConversationSearch
@@ -69,7 +89,7 @@ export function Sidebar({ className }: Props) {
         <ConversationSkeleton />
       ) : (
         <ConversationList
-          conversations={filteredConversations}
+          conversations={displayedConversations}
           isSearching={query.trim().length > 0}
         />
       )}

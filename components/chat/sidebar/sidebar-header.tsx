@@ -1,6 +1,8 @@
 "use client";
 
 import { MoonStar, Plus } from "lucide-react";
+import { useTheme } from "next-themes";
+
 import { Button } from "@/components/ui/button";
 
 type Props = {
@@ -10,6 +12,8 @@ type Props = {
 export function SidebarHeader({
   onNewChat,
 }: Props) {
+  const { theme, setTheme } = useTheme();
+
   return (
     <header className="space-y-4 border-b p-4">
       <div className="flex items-center justify-between">
@@ -17,7 +21,17 @@ export function SidebarHeader({
           MeChat
         </h1>
 
-        <Button variant="ghost">
+        <Button
+          variant="ghost"
+          onClick={() =>
+            setTheme(
+              theme === "dark"
+                ? "light"
+                : "dark"
+            )
+          }
+          aria-label="Toggle theme"
+        >
           <MoonStar className="h-5 w-5" />
         </Button>
       </div>

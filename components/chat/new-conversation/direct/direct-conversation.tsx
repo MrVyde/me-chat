@@ -52,6 +52,7 @@ export function DirectConversation({
 
   return (
     <>
+    <div className="space-y-4">
       <SearchInput
         value={query}
         onChange={setQuery}
@@ -64,6 +65,7 @@ export function DirectConversation({
         onSelect={handleUserSelect}
         isPending={isPending}
       />
+    </div>
     </>
   );
 }
